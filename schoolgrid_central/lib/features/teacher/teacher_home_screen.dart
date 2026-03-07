@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import '../../core/theme.dart';
 import 'post_homework_modal.dart';
@@ -48,16 +49,31 @@ class TeacherHomeScreen extends StatelessWidget {
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          showModalBottomSheet(
-            context: context,
-            isScrollControlled: true,
-            builder: (context) => const PostHomeworkModal(),
-          );
-        },
-        backgroundColor: SchoolGridTheme.primary,
-        child: const Icon(Icons.add, color: Colors.white),
+      floatingActionButton: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FloatingActionButton(
+            heroTag: 'help_center',
+            onPressed: () {
+              context.push('/teacher-help-center');
+            },
+            backgroundColor: const Color(0xFF1E293B), // Dark color as seen in reference
+            child: const Icon(LucideIcons.messageSquare, color: Colors.white),
+          ),
+          const SizedBox(height: 16),
+          FloatingActionButton(
+            heroTag: 'add_homework',
+            onPressed: () {
+              showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                builder: (context) => const PostHomeworkModal(),
+              );
+            },
+            backgroundColor: SchoolGridTheme.primary,
+            child: const Icon(Icons.add, color: Colors.white),
+          ),
+        ],
       ),
     );
   }

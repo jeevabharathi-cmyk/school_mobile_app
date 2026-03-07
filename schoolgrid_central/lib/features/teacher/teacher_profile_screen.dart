@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../core/theme.dart';
 
 class TeacherProfileScreen extends StatelessWidget {
@@ -7,39 +8,92 @@ class TeacherProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile')),
+      backgroundColor: const Color(0xFFF1F5F9),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            const CircleAvatar(
-              radius: 50,
-              backgroundColor: SchoolGridTheme.primary,
-              child: Text('AS', style: TextStyle(fontSize: 32, color: Colors.white)),
+            Stack(
+              alignment: Alignment.center,
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  height: 140,
+                  width: double.infinity,
+                  decoration: const BoxDecoration(
+                    color: SchoolGridTheme.primary,
+                  ),
+                  child: const SafeArea(
+                    child: Padding(
+                      padding: EdgeInsets.only(top: 10),
+                      child: Text(
+                        'Profile',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  bottom: -60,
+                  child: Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const CircleAvatar(
+                      radius: 56,
+                      backgroundColor: SchoolGridTheme.primary,
+                      child: Text(
+                        'AS',
+                        style: TextStyle(fontSize: 36, color: Colors.white, fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 70),
             const Text(
               'Mrs. Anita Sharma',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Color(0xFF1E293B)),
             ),
-            const Text('Mathematics Teacher', style: TextStyle(color: Colors.grey)),
+            const Text(
+              'Mathematics Teacher',
+              style: TextStyle(color: Color(0xFF94A3B8), fontSize: 14),
+            ),
             const SizedBox(height: 24),
-            const ProfileInfoCard(),
-            const SizedBox(height: 16),
-            const ContactInfoCard(),
-            const SizedBox(height: 32),
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton(
-                onPressed: () {},
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: SchoolGridTheme.error,
-                  side: const BorderSide(color: SchoolGridTheme.error),
-                  padding: const EdgeInsets.symmetric(vertical: 16),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: ProfileInfoCard(),
+            ),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: ContactInfoCard(),
+            ),
+            const SizedBox(height: 24),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () => context.go('/auth'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: SchoolGridTheme.error,
+                    side: const BorderSide(color: Color(0xFFFECACA)),
+                    backgroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                  ),
+                  child: const Text('Logout', style: TextStyle(fontWeight: FontWeight.bold)),
                 ),
-                child: const Text('Logout'),
               ),
             ),
+            const SizedBox(height: 32),
           ],
         ),
       ),

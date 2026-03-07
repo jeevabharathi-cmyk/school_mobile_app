@@ -31,8 +31,8 @@ class RoleSelectionScreen extends StatelessWidget {
               _RoleButton(
                 title: 'Parent Portal',
                 icon: Icons.family_restroom_outlined,
-                onTap: () {}, // Not implemented for this task
-                isAvailable: false,
+                onTap: () => context.go('/parent-home'),
+                isAvailable: true,
               ),
             ],
           ),
