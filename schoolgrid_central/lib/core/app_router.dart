@@ -8,9 +8,56 @@ import '../features/teacher/help_center_screen.dart';
 import '../features/parent/parent_home_screen.dart';
 import '../features/parent/announcements_screen.dart';
 
+class TeacherMainLayout extends StatefulWidget {
+  final Widget child;
+  const TeacherMainLayout({super.key, required this.child});
+
+  @override
+  State<TeacherMainLayout> createState() => _TeacherMainLayoutState();
+}
+
+class _TeacherMainLayoutState extends State<TeacherMainLayout> {
+  int _currentIndex = 0;
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _currentIndex = index;
+    });
+    switch (index) {
+      case 0:
+        context.go('/teacher-home');
+        break;
+      case 1:
+        context.go('/teacher-history');
+        break;
+      case 2:
+        context.go('/teacher-profile');
+        break;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: widget.child,
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        onTap: _onItemTapped,
+        selectedItemColor: const Color(0xFF2563EB),
+        unselectedItemColor: Colors.grey,
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: 'Home', activeIcon: Icon(Icons.home)),
+          BottomNavigationBarItem(icon: Icon(Icons.history_outlined), label: 'History', activeIcon: Icon(Icons.history)),
+          BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: 'Profile', activeIcon: Icon(Icons.person)),
+        ],
+      ),
+    );
+  }
+}
+
 class ParentMainLayout extends StatefulWidget {
   final Widget child;
-  const ParentMainLayout({super.key});
+  const ParentMainLayout({super.key, required this.child});
 
   @override
   State<ParentMainLayout> createState() => _ParentMainLayoutState();
